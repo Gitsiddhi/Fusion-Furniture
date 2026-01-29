@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4"><i class="fas fa-edit"></i> Edit Product</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin.edit_product', product_id=product.id) }}"
+                enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="name" class="form-label">Product Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ product.name }}"
+                            required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="category" class="form-label">Category *</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="Sofa" {{ 'selected' if product.category=='Sofa' }}>Sofa</option>
+                            <option value="Bed" {{ 'selected' if product.category=='Bed' }}>Bed</option>
+                            <option value="Table" {{ 'selected' if product.category=='Table' }}>Table</option>
+                            <option value="Chair" {{ 'selected' if product.category=='Chair' }}>Chair</option>
+                            <option value="Cabinet" {{ 'selected' if product.category=='Cabinet' }}>Cabinet</option>
+                            <option value="Wardrobe" {{ 'selected' if product.category=='Wardrobe' }}>Wardrobe</option>
+                            <option value="Dining Set" {{ 'selected' if product.category=='Dining Set' }}>Dining Set
+                            </option>
+                            <option value="Decor" {{ 'selected' if product.category=='Decor' }}>Decor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description"
+                        rows="4">{{ product.description }}</textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="price" class="form-label">Price *</label>
+                        <input type="number" class="form-control" id="price" name="price" value="{{ product.price }}"
+                            step="0.01" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="discount_price" class="form-label">Discount Price</label>
+                        <input type="number" class="form-control" id="discount_price" name="discount_price"
+                            value="{{ product.discount_price or '' }}" step="0.01">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="stock" class="form-label">Stock *</label>
+                        <input type="number" class="form-control" id="stock" name="stock" value="{{ product.stock }}"
+                            required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="material" class="form-label">Material</label>
+                        <input type="text" class="form-control" id="material" name="material"
+                            value="{{ product.material or '' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="color" class="form-label">Color</label>
+                        <input type="text" class="form-control" id="color" name="color"
+                            value="{{ product.color or '' }}">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="dimensions" class="form-label">Dimensions</label>
+                        <input type="text" class="form-control" id="dimensions" name="dimensions"
+                            value="{{ product.dimensions or '' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="weight" class="form-label">Weight (kg)</label>
+                        <input type="number" class="form-control" id="weight" name="weight"
+                            value="{{ product.weight or '' }}" step="0.01">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {% if product.image_url %}
+                    <div class="mb-2">
+                        <img src="{{ product.image_url }}" width="200" class="img-thumbnail">
+                    </div>
+                    {% endif %}
+                    <label for="image" class="form-label">Update Product Image</label>
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="is_featured" name="is_featured" {{ 'checked' if
+                        product.is_featured }}>
+                    <label class="form-check-label" for="is_featured">Featured Product</label>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="is_active" name="is_active" {{ 'checked' if
+                        product.is_active }}>
+                    <label class="form-check-label" for="is_active">Active</label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Update Product</button>
+                    <a href="{{ url_for('admin.products') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Products</h2>
+
+    <!-- Filters -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Filters</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="{{ url_for('main.products') }}" class="text-decoration-none">All</a></li>
+                        {% for cat in categories %}
+                        <li>
+                            <a href="{{ url_for('main.products', category=cat) }}"
+                                class="text-decoration-none {{ 'fw-bold' if current_category == cat else '' }}">
+                                {{ cat }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <!-- Search and Sort -->
+            <form method="GET" class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <input type="text" class="form-control" name="search" placeholder="Search products..."
+                        value="{{ search_query or '' }}">
+                </div>
+                <div class="col-md-4">
+                    <select name="sort" class="form-select">
+                        <option value="newest" {{ 'selected' if sort_by=='newest' }}>Newest First</option>
+                        <option value="price_low" {{ 'selected' if sort_by=='price_low' }}>Price: Low to High</option>
+                        <option value="price_high" {{ 'selected' if sort_by=='price_high' }}>Price: High to Low</option>
+                        <option value="name" {{ 'selected' if sort_by=='name' }}>Name: A-Z</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Apply</button>
+                </div>
+            </form>
+
+            <!-- Products Grid -->
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100">
+                        <img src="{{ product.image_url or 'https://furniture-fusion.s3.eu-north-1.amazonaws.com/bed.webp' }}"
+                            class="card-img-top" alt="{{ product.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text text-muted small">{{ product.description[:60] }}...</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                {% if product.discount_price %}
+                                <div>
+                                    <span class="text-danger fw-bold">₹{{ product.discount_price }}</span>
+                                    <span class="text-muted text-decoration-line-through small">₹{{ product.price
+                                        }}</span>
+                                </div>
+                                {% else %}
+                                <span class="fw-bold">₹{{ product.price }}</span>
+                                {% endif %}
+                            </div>
+                            <a href="{{ url_for('main.product_detail', product_id=product.id) }}"
+                                class="btn btn-primary btn-sm mt-2 w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12">
+                    <div class="alert alert-info">No products found.</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if pagination.pages > 1 %}
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item {{ 'disabled' if not pagination.has_prev }}">
+                        <a class="page-link"
+                            href="{{ url_for('main.products', page=pagination.prev_num, category=current_category, search=search_query, sort=sort_by) }}">Previous</a>
+                    </li>
+                    {% for page in pagination.iter_pages() %}
+                    {% if page %}
+                    <li class="page-item {{ 'active' if page == pagination.page }}">
+                        <a class="page-link"
+                            href="{{ url_for('main.products', page=page, category=current_category, search=search_query, sort=sort_by) }}">{{
+                            page }}</a>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                    <li class="page-item {{ 'disabled' if not pagination.has_next }}">
+                        <a class="page-link"
+                            href="{{ url_for('main.products', page=pagination.next_num, category=current_category, search=search_query, sort=sort_by) }}">Next</a>
+                    </li>
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

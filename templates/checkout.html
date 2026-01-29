@@ -1,0 +1,369 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4 gradient-text"><i class="fas fa-credit-card"></i> Checkout</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-shipping-fast"></i> Shipping Information</h5>
+                </div>
+                <div class="card-body">
+                    <form id="checkoutForm" novalidate>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="shipping_name" name="shipping_name"
+                                    value="{{ user.full_name if user.full_name else '' }}"
+                                    placeholder="Enter your full name" required minlength="3" maxlength="100">
+                                <div class="invalid-feedback">Please enter your full name.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="shipping_email" name="shipping_email"
+                                    value="{{ user.email if user.email else '' }}" placeholder="your.email@example.com"
+                                    required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="shipping_phone" name="shipping_phone"
+                                    value="{{ user.phone if user.phone else '' }}" placeholder="10-digit mobile number"
+                                    pattern="[0-9]{10}" required maxlength="10">
+                                <div class="invalid-feedback">Please enter a valid 10-digit phone number.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_pincode" class="form-label">Pincode *</label>
+                                <input type="text" class="form-control" id="shipping_pincode" name="shipping_pincode"
+                                    value="{{ user.pincode if user.pincode else '' }}" placeholder="6-digit pincode"
+                                    pattern="[0-9]{6}" required maxlength="6">
+                                <div class="invalid-feedback">Please enter a valid 6-digit pincode.</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="shipping_address" class="form-label">Complete Address *</label>
+                            <textarea class="form-control" id="shipping_address" name="shipping_address" rows="3"
+                                placeholder="House/Flat No., Street, Area, Landmark" required minlength="10"
+                                maxlength="500">{{ user.address if user.address else '' }}</textarea>
+                            <div class="invalid-feedback">Please enter your complete address.</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_city" class="form-label">City *</label>
+                                <input type="text" class="form-control" id="shipping_city" name="shipping_city"
+                                    value="{{ user.city if user.city else '' }}" placeholder="Enter city" required
+                                    minlength="2" maxlength="50">
+                                <div class="invalid-feedback">Please enter your city.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_state" class="form-label">State *</label>
+                                <input type="text" class="form-control" id="shipping_state" name="shipping_state"
+                                    value="{{ user.state if user.state else '' }}" placeholder="Enter state" required
+                                    minlength="2" maxlength="50">
+                                <div class="invalid-feedback">Please enter your state.</div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method Selection -->
+                        <div class="mb-4">
+                            <h6 class="mb-3"><i class="fas fa-money-bill-wave"></i> Payment Method</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="payment_method" id="payment_online"
+                                    value="razorpay" checked>
+                                <label class="form-check-label" for="payment_online">
+                                    <i class="fas fa-credit-card text-primary"></i> Online Payment (Razorpay)
+                                    <small class="d-block text-muted">Pay securely with Credit/Debit Card, UPI, Net
+                                        Banking</small>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment_method" id="payment_cod"
+                                    value="cod">
+                                <label class="form-check-label" for="payment_cod">
+                                    <i class="fas fa-money-bill-wave text-success"></i> Cash on Delivery
+                                    <small class="d-block text-muted">Pay when your order is delivered</small>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-shopping-bag"></i> Order Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        {% for item in cart_items %}
+                        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                            <div>
+                                <small class="text-muted">{{ item.product.name }}</small>
+                                <br>
+                                <span class="badge bg-secondary">Qty: {{ item.quantity }}</span>
+                            </div>
+                            <span class="fw-bold">₹{{ "%.2f"|format(item.subtotal) }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span>₹{{ "%.2f"|format(subtotal) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping:</span>
+                        <span class="text-success">₹{{ "%.2f"|format(shipping) }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong class="text-lg">Total:</strong>
+                        <strong class="text-primary fs-5">₹{{ "%.2f"|format(total) }}</strong>
+                    </div>
+                    <button type="button" id="payButton" class="btn btn-success w-100 btn-lg">
+                        <i class="fas fa-lock"></i> <span id="payButtonText">Proceed to Pay ₹{{ "%.2f"|format(total)
+                            }}</span>
+                    </button>
+                    <p class="text-muted text-center mt-2 mb-0 small" id="paymentNote">
+                        <i class="fas fa-shield-alt"></i> Secure payment by Razorpay
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    // Form validation
+    const form = document.getElementById('checkoutForm');
+    const payButton = document.getElementById('payButton');
+
+    // Remove whitespace from all inputs on blur
+    document.querySelectorAll('#checkoutForm input, #checkoutForm textarea').forEach(input => {
+        input.addEventListener('blur', function () {
+            this.value = this.value.trim();
+        });
+
+        // Real-time validation feedback
+        input.addEventListener('input', function () {
+            if (this.checkValidity()) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            } else {
+                this.classList.remove('is-valid');
+            }
+        });
+    });
+
+    // Phone number formatting
+    document.getElementById('shipping_phone').addEventListener('input', function (e) {
+        this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);
+    });
+
+    // Pincode formatting
+    document.getElementById('shipping_pincode').addEventListener('input', function (e) {
+        this.value = this.value.replace(/[^0-9]/g, '').substring(0, 6);
+    });
+
+    // Update button text based on payment method
+    const paymentOnline = document.getElementById('payment_online');
+    const paymentCOD = document.getElementById('payment_cod');
+    const payButtonText = document.getElementById('payButtonText');
+    const paymentNote = document.getElementById('paymentNote');
+
+    function updatePaymentButton() {
+        if (paymentCOD.checked) {
+            payButtonText.innerHTML = 'Place Order (Cash on Delivery)';
+            paymentNote.innerHTML = '<i class="fas fa-truck"></i> Pay when your order is delivered';
+        } else {
+            payButtonText.innerHTML = 'Proceed to Pay ₹{{ "%.2f"|format(total) }}';
+            paymentNote.innerHTML = '<i class="fas fa-shield-alt"></i> Secure payment by Razorpay';
+        }
+    }
+
+    paymentOnline.addEventListener('change', updatePaymentButton);
+    paymentCOD.addEventListener('change', updatePaymentButton);
+
+    // Payment button click handler
+    payButton.addEventListener('click', function () {
+        // Validate form
+        let isValid = true;
+
+        // Trim all values first
+        document.querySelectorAll('#checkoutForm input, #checkoutForm textarea').forEach(input => {
+            input.value = input.value.trim();
+        });
+
+        if (!form.checkValidity()) {
+            form.classList.add('was-validated');
+
+            // Find and focus on first invalid field
+            const firstInvalid = form.querySelector(':invalid');
+            if (firstInvalid) {
+                firstInvalid.focus();
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Show error message
+            showToast('Please fill all required fields correctly', 'error');
+            return;
+        }
+
+        // Additional validation
+        const phone = document.getElementById('shipping_phone').value;
+        if (phone.length !== 10) {
+            document.getElementById('shipping_phone').classList.add('is-invalid');
+            showToast('Phone number must be 10 digits', 'error');
+            return;
+        }
+
+        const pincode = document.getElementById('shipping_pincode').value;
+        if (pincode.length !== 6) {
+            document.getElementById('shipping_pincode').classList.add('is-invalid');
+            showToast('Pincode must be 6 digits', 'error');
+            return;
+        }
+
+        // Disable button and show loading
+        payButton.disabled = true;
+        const originalText = payButton.innerHTML;
+        payButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+        // Get form data
+        const formData = new FormData(form);
+
+        // Check payment method
+        const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+
+        // If COD, create order directly
+        if (paymentMethod === 'cod') {
+            fetch('{{ url_for("payment.create_cod_order") }}', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+                    // Redirect to success page
+                    window.location.href = '{{ url_for("payment.payment_success", order_id=0) }}'.replace('0', data.order_id);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('Error: ' + error.message, 'error');
+                    payButton.disabled = false;
+                    payButton.innerHTML = originalText;
+                });
+            return;
+        }
+
+        // Create order for online payment
+        fetch('{{ url_for("payment.create_order") }}', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                // Initialize Razorpay payment
+                const options = {
+                    key: data.key_id,
+                    amount: data.amount,
+                    currency: data.currency,
+                    name: data.name,
+                    description: data.description,
+                    order_id: data.order_id,
+                    prefill: data.prefill,
+                    handler: function (response) {
+                        // Payment successful - verify signature
+                        fetch('{{ url_for("payment.verify_payment") }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        })
+                            .then(res => res.json())
+                            .then(result => {
+                                if (result.success) {
+                                    window.location.href = '{{ url_for("payment.payment_success", order_id=0) }}'.replace('0', result.order_id);
+                                } else {
+                                    throw new Error('Payment verification failed');
+                                }
+                            })
+                            .catch(error => {
+                                showToast('Payment verification failed: ' + error.message, 'error');
+                                payButton.disabled = false;
+                                payButton.innerHTML = originalText;
+                            });
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            payButton.disabled = false;
+                            payButton.innerHTML = originalText;
+                        }
+                    },
+                    theme: {
+                        color: '#667eea'
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', function (response) {
+                    showToast('Payment failed: ' + response.error.description, 'error');
+                    payButton.disabled = false;
+                    payButton.innerHTML = originalText;
+                });
+
+                rzp.open();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('Error: ' + error.message, 'error');
+                payButton.disabled = false;
+                payButton.innerHTML = originalText;
+            });
+    });
+
+    // Toast notification function
+    function showToast(message, type = 'info') {
+        const toastClass = type === 'success' ? 'bg-success' :
+            type === 'error' ? 'bg-danger' :
+                type === 'warning' ? 'bg-warning' : 'bg-info';
+
+        const toast = document.createElement('div');
+        toast.className = `position-fixed bottom-0 end-0 p-3`;
+        toast.style.zIndex = '11111';
+        toast.innerHTML = `
+            <div class="toast show ${toastClass} text-white" role="alert">
+                <div class="toast-body">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    ${message}
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(toast);
+        setTimeout(function () {
+            toast.remove();
+        }, 4000);
+    }
+</script>
+{% endblock %}

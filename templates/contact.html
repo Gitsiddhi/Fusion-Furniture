@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Contact Us</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Get in Touch</h4>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Contact Information</h4>
+                    <div class="mb-3">
+                        <h5><i class="fas fa-map-marker-alt text-primary"></i> Address</h5>
+                        <p>123 Furniture Street<br>Mumbai, Maharashtra 400001<br>India</p>
+                    </div>
+                    <div class="mb-3">
+                        <h5><i class="fas fa-phone text-primary"></i> Phone</h5>
+                        <p>+91 1234567890<br>+91 0987654321</p>
+                    </div>
+                    <div class="mb-3">
+                        <h5><i class="fas fa-envelope text-primary"></i> Email</h5>
+                        <p>info@furnishfusion.com<br>support@furnishfusion.com</p>
+                    </div>
+                    <div class="mb-3">
+                        <h5><i class="fas fa-clock text-primary"></i> Business Hours</h5>
+                        <p>Monday - Saturday: 9:00 AM - 8:00 PM<br>Sunday: 10:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Follow Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-primary"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-info"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-danger"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-primary"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

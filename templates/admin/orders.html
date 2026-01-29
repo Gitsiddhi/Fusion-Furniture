@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h2 class="mb-4"><i class="fas fa-shopping-bag"></i> Orders Management</h2>
+
+    <!-- Filter Tabs -->
+    <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if not current_status }}" href="{{ url_for('admin.orders') }}">All</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if current_status == 'pending' }}"
+                href="{{ url_for('admin.orders', status='pending') }}">Pending</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if current_status == 'processing' }}"
+                href="{{ url_for('admin.orders', status='processing') }}">Processing</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if current_status == 'shipped' }}"
+                href="{{ url_for('admin.orders', status='shipped') }}">Shipped</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if current_status == 'delivered' }}"
+                href="{{ url_for('admin.orders', status='delivered') }}">Delivered</a>
+        </li>
+    </ul>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders.items %}
+                    <tr>
+                        <td>{{ order.order_number }}</td>
+                        <td>{{ order.shipping_name }}</td>
+                        <td>{{ order.shipping_email }}</td>
+                        <td>₹{{ order.total_amount }}</td>
+                        <td>
+                            <span
+                                class="badge bg-{{ 'success' if order.payment_status == 'completed' else 'warning' }}">
+                                {{ order.payment_status }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ order.status }}</span>
+                        </td>
+                        <td>{{ order.created_at|format_datetime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.order_detail', order_id=order.id) }}"
+                                class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            {% if orders.pages > 1 %}
+            <nav>
+                <ul class="pagination justify-content-center">
+                    <li class="page-item {{ 'disabled' if not orders.has_prev }}">
+                        <a class="page-link"
+                            href="{{ url_for('admin.orders', page=orders.prev_num, status=current_status) }}">Previous</a>
+                    </li>
+                    {% for page in orders.iter_pages() %}
+                    {% if page %}
+                    <li class="page-item {{ 'active' if page == orders.page }}">
+                        <a class="page-link" href="{{ url_for('admin.orders', page=page, status=current_status) }}">{{
+                            page }}</a>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                    <li class="page-item {{ 'disabled' if not orders.has_next }}">
+                        <a class="page-link"
+                            href="{{ url_for('admin.orders', page=orders.next_num, status=current_status) }}">Next</a>
+                    </li>
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

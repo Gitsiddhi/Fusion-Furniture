@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card shadow-lg">
+                <div class="card-body py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 80px;"></i>
+                    </div>
+                    <h2 class="text-success mb-4">Payment Successful!</h2>
+                    <p class="lead">Thank you for your order</p>
+
+                    <div class="alert alert-success">
+                        <strong>Order Number:</strong> {{ order.order_number }}<br>
+                        <strong>Total Amount:</strong> ₹{{ order.total_amount }}
+                    </div>
+
+                    <p class="mb-4">Your order has been placed successfully. We'll send you an email confirmation
+                        shortly.</p>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{{ url_for('payment.order_detail', order_id=order.id) }}"
+                            class="btn btn-primary btn-lg">
+                            View Order Details
+                        </a>
+                        <a href="{{ url_for('main.products') }}" class="btn btn-outline-primary btn-lg">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
